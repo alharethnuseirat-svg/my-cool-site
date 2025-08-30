@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>موقعي العالمي والجذاب</title>
+
+<!-- أيقونات Font Awesome -->
+<script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+
+<style>
+/* ===== عام ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Cairo', sans-serif;
+  scroll-behavior: smooth;
+}
+body {
+  color: #fff;
+  background: linear-gradient(135deg, #1d2b64, #f8cdda);
+  overflow-x: hidden;
+}
+
+/* ===== رأس الصفحة ===== */
+header {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  background: rgba(0,0,0,0.7);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 40px;
+  z-index: 1000;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+}
+header h2 {
+  font-size: 24px;
+  letter-spacing: 2px;
+  animation: glow 2s ease-in-out infinite alternate;
+}
+@keyframes glow {
+  0% { text-shadow: 0 0 5px #fff, 0 0 10px #1d2b64; }
+  100% { text-shadow: 0 0 20px #f8cdda, 0 0 40px #1877f2; }
+}
+nav a {
+  margin: 0 15px;
+  color: #fff;
+  text-decoration: none;
+  font-size: 18px;
+  transition: 0.3s;
+  position: relative;
+}
+nav a::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 2px;
+  background: #f8cdda;
+  left: 0;
+  bottom: -5px;
+  transition: 0.3s;
+}
+nav a:hover::after { width: 100%; }
+
+/* ===== الأقسام ===== */
+section {
+  min-height: 100vh;
+  padding: 120px 20px 60px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(50px);
+  transition: opacity 1s ease, transform 1s ease;
+  position: relative;
+}
+section.show { opacity: 1; transform: translateY(0); }
+section h1 { font-size: 45px; margin-bottom: 20px; animation: fadeInText 2s ease forwards; }
+section p { font-size: 20px; max-width: 700px; line-height: 1.8; margin-bottom: 25px; animation: fadeInText 2s ease forwards; }
+@keyframes fadeInText {
+  0% {opacity: 0; transform: translateY(-20px);}
+  100% {opacity: 1; transform: translateY(0);}
+}
+
+/* ===== أزرار ===== */
+.btn {
+  display: inline-block;
+  padding: 12px 25px;
+  margin: 15px;
+  background: #1877f2;
+  color: #fff;
+  font-size: 18px;
+  border-radius: 12px;
+  text-decoration: none;
+  transition: 0.3s;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  animation: pulse 2s infinite;
+}
+.btn:hover { background: #0d5bd7; transform: scale(1.1); }
+@keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.05); } 100% { transform: scale(1); } }
+
+.icon {
+  font-size: 50px;
+  color: #fff;
+  margin: 15px;
+  transition: 0.4s;
+  animation: bounce 2s infinite;
+}
+.icon:hover { color: #1877f2; transform: rotate(360deg) scale(1.3); }
+@keyframes bounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+/* ===== iframe ===== */
+.iframe-box {
+  margin-top: 20px;
+  width: 100%;
+  max-width: 900px;
+  height: 600px;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+  border: none;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.iframe-box:hover { transform: scale(1.02); box-shadow: 0 12px 25px rgba(0,0,0,0.7); }
+
+/* ===== معرض الصور ===== */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  margin-top: 20px;
+}
+.gallery img {
+  width: 100%;
+  border-radius: 12px;
+  transition: transform 0.5s, box-shadow 0.5s;
+}
+.gallery img:hover {
+  transform: scale(1.1) rotate(3deg);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.6);
+}
+
+/* ===== قسم القصص ===== */
+#stories {
+  padding: 80px 20px;
+  background: rgba(0,0,0,0.3);
+}
+#stories h1 { font-size: 40px; margin-bottom: 40px; animation: fadeInText 2s ease forwards; }
+.story-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 25px;
+  justify-content: center;
+}
+.story-card {
+  display: flex;
+  background: rgba(255,255,255,0.1);
+  border-radius: 15px;
+  overflow: hidden;
+  width: 350px;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.story-card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.6);
+}
+.story-card img {
+  width: 150px;
+  height: 150px;
+  object-fit: cover;
+}
+.story-content {
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.story-content h3 { font-size: 22px; margin-bottom: 10px; }
+.story-content p { font-size: 16px; margin-bottom: 10px; }
+.story-content .btn { font-size: 16px; padding: 8px 15px; }
+
+/* ===== خلفية نجوم ===== */
+body::before {
+  content: '';
+  position: fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background: url('https://www.transparenttextures.com/patterns/stardust.png') repeat;
+  z-index:-1;
+  animation: moveStars 60s linear infinite;
+}
+@keyframes moveStars { 0% {background-position:0 0;} 100% {background-position:1000px 1000px;} }
+</style>
+</head>
+<body>
+
+<!-- رأس الصفحة -->
+<header>
+  <h2>🌟 موقعي العالمي 🌟</h2>
+  <nav>
+    <a href="#home">الرئيسية</a>
+    <a href="#about">من نحن</a>
+    <a href="#gallery">معرض الصور</a>
+    <a href="#stories">القصص</a>
+    <a href="#services">خدماتنا</a>
+    <a href="#contact">تطبيقنا</a>
+  </nav>
+</header>
+
+<!-- الرئيسية -->
+<section id="home">
+  <h1>مرحباً بك في موقعنا العالمي 🌟</h1>
+  <p>تصميم جذاب، صور حية، حركات سلسة، وألوان تبقي الزائر متفاعل.</p>
+</section>
+
+<!-- من نحن -->
+<section id="about">
+  <h1>من نحن</h1>
+  <p>نحن نقدم تجربة مستخدم ممتعة، تصميم عصري، وحركة سلسة لكل عناصر الموقع.</p>
+</section>
+
+<!-- معرض الصور -->
+<section id="gallery">
+  <h1>معرض الصور</h1>
+  <div class="gallery">
+    <img src="https://picsum.photos/400/300?random=1" alt="صورة 1">
+    <img src="https://picsum.photos/400/300?random=2" alt="صورة 2">
+    <img src="https://picsum.photos/400/300?random=3" alt="صورة 3">
+    <img src="https://picsum.photos/400/300?random=4" alt="صورة 4">
+  </div>
+</section>
+
+<!-- قسم القصص -->
+<section id="stories">
+  <h1>قصص ممتعة 🌟</h1>
+  <div class="story-container">
+    <div class="story-card">
+      <img src="https://picsum.photos/150/150?random=10" alt="قصة 1">
+      <div class="story-content">
+        <h3>قصة المغامرة</h3>
+        <p>انطلق في رحلة مثيرة مليئة بالإثارة والتشويق.</p>
+        <a href="https://bull-toolbar-sing-idaho.trycloudflare.com" target="_blank" class="btn">اقرأ الآن</a>
+      </div>
+    </div>
+    <div class="story-card">
+      <img src="https://picsum.photos/150/150?random=11
